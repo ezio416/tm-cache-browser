@@ -11,7 +11,6 @@ uint               cacheUsage        = 0;
 string             checksumFile;
 Pack@              deleteQueued;
 bool               deleteWindow      = false;
-bool               developer         = false;
 bool               dirty             = false;
 Pack@              gbx;
 CGameCtnGhost@     gbxGhost;

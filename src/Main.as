@@ -1,5 +1,4 @@
 void Main() {
-    developer = Meta::IsDeveloperMode();
     hasEditPermission = Permissions::OpenAdvancedMapEditor();
     hasPlayPermission = Permissions::PlayLocalMap();
 
@@ -107,7 +106,7 @@ void Table_Main() {
     const float scale = UI::GetScale();
 
     int columns = 5;
-    if (developer) {
+    if (Meta::IsDeveloperMode()) {
         columns++;
     }
     if (S_AllowDelete) {
@@ -122,7 +121,7 @@ void Table_Main() {
         UI::TableSetupColumn("size", UI::TableColumnFlags::WidthFixed, scale * 75.0f);
         UI::TableSetupColumn("last use (UTC)", UI::TableColumnFlags::WidthFixed, scale * 120.0f);
         UI::TableSetupColumn("path", UI::TableColumnFlags::WidthFixed | UI::TableColumnFlags::NoSort, scale * 100.0f);
-        if (developer) {
+        if (Meta::IsDeveloperMode()) {
             UI::TableSetupColumn("nod", UI::TableColumnFlags::WidthFixed | UI::TableColumnFlags::NoSort, scale * 110.0f);
         }
         if (S_AllowDelete) {
@@ -235,7 +234,7 @@ void Table_Main() {
                 }
                 HoverTooltip(pack.path);
 
-                if (developer) {
+                if (Meta::IsDeveloperMode()) {
                     UI::TableNextColumn();
                     if (true
                         and pack.path.Length > 0
