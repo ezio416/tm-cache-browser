@@ -120,6 +120,7 @@ void SortPacks() {
 
     sorting = true;
 
+    const uint64 start = Time::Now;
     trace("sorting packs...");
 
     packsSorted.RemoveRange(0, packsSorted.Length);
@@ -132,7 +133,8 @@ void SortPacks() {
 
     packsSorted = QuickSort(packsSorted);
 
-    trace("sorting packs done!");
+    const uint64 end = Time::Now;
+    trace("sorting packs done! (" + (end - start) + " ms)");
 
     sorting = false;
 }

@@ -129,7 +129,9 @@ void Table_Main() {
             UI::TableSetupColumn("delete", UI::TableColumnFlags::WidthFixed | UI::TableColumnFlags::NoSort, scale * 75.0f);
         }
         UI::TableSetupColumn("name");
+        UI::BeginDisabled(sorting);
         UI::TableHeadersRow();
+        UI::EndDisabled();
 
         UI::TableSortSpecs@ tableSpecs = UI::TableGetSortSpecs();
 
